@@ -1,538 +1,302 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Immersive Production Design. Redefining Film Set Design through Virtual Reality and 3D Gaussian Splatting. A research project by HFF München.">
-    <title>VR Setdesigner | Immersive Spatial Scenography (HFF München)</title>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;700;900&display=swap" rel="stylesheet">
-    
-    <!-- CSS Stylesheet -->
-    <link rel="stylesheet" href="styles.css?v=2.1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual Splat Designer: Generative Film Set Design in VR Gaussian Splatting</title>
+<meta name="description" content="Demo at CVMP 2026, London. A production designer stands inside a photorealistic Gaussian Splat of a real filming location and dresses, restyles, relights and annotates it as a film set, using tracked hands and voice.">
+<meta name="author" content="Pauline Leininger, Christoph J. Weber">
+<meta name="theme-color" content="#0c0c0e">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Virtual Splat Designer">
+<meta property="og:description" content="Generative film set design in VR Gaussian Splatting. Demo at CVMP 2026, London.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
 </head>
-<body class="lang-en"> <!-- Default language: English -->
+<body>
+<a class="skip" href="#abstract">Skip to content</a>
 
-    <!-- Header Navigation -->
-    <header class="main-header" id="header">
-        <div class="header-container">
-            <a href="#" class="logo-group">
-                <span class="logo-main">VR SETDESIGNER</span>
-                <span class="logo-sub">HFF MÜNCHEN</span>
-            </a>
-            <nav class="nav-menu" id="nav-menu">
-                <a href="#vision" class="nav-link">
-                    <span class="lang-en">Vision</span>
-                    <span class="lang-de">Vision</span>
-                </a>
-                <a href="#about" class="nav-link">
-                    <span class="lang-en">Project</span>
-                    <span class="lang-de">Projekt</span>
-                </a>
-                <a href="#showcase" class="nav-link">
-                    <span class="lang-en">Technology</span>
-                    <span class="lang-de">Technologie</span>
-                </a>
-                <a href="#collaboration" class="nav-link">
-                    <span class="lang-en">Partners</span>
-                    <span class="lang-de">Partner</span>
-                </a>
-                <a href="#team" class="nav-link">
-                    <span class="lang-en">Contact</span>
-                    <span class="lang-de">Kontakt</span>
-                </a>
-                <a href="#studies" class="nav-link">
-                    <span class="lang-en">Studies</span>
-                    <span class="lang-de">Studien</span>
-                </a>
-            </nav>
-            <div class="header-right-actions">
-                <div class="header-status">
-                    <span class="status-text lang-en">IN DEVELOPMENT</span>
-                    <span class="status-text lang-de">IN ENTWICKLUNG</span>
-                </div>
-                <div class="lang-switch">
-                    <button class="lang-btn active" id="btn-lang-en">EN</button>
-                    <span class="lang-switch-divider">|</span>
-                    <button class="lang-btn" id="btn-lang-de">DE</button>
-                </div>
-                <button class="menu-toggle" id="menu-toggle" aria-label="Toggle mobile menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-            </div>
-        </div>
-    </header>
+<!-- ============ Title ============ -->
+<header class="masthead wrap">
+  <p class="venue">CVMP 2026 <span aria-hidden="true">·</span> London <span aria-hidden="true">·</span> Demo</p>
+  <h1>Virtual Splat Designer</h1>
+  <p class="subtitle">Generative Film Set Design in VR Gaussian Splatting</p>
 
-    <!-- Hero Section -->
-    <section class="hero-section" id="hero">
-        <div class="hero-bg-overlay"></div>
-        <div class="hero-container">
-            <div class="hero-tag animate-fade-in">
-                <span class="lang-en">HFF MÜNCHEN RESEARCH PROJECT</span>
-                <span class="lang-de">FORSCHUNGSPROJEKT DER HFF MÜNCHEN</span>
-            </div>
-            
-            <h1 class="hero-title animate-slide-up">
-                <span class="lang-en">BRIDGING REALITY AND <span class="monochrome-highlight">VIRTUAL SCENOGRAPHY.</span></span>
-                <span class="lang-de">FOTOREALISTISCHE REALITÄT TRIFFT <span class="monochrome-highlight">VIRTUELLES SZENENBILD.</span></span>
-            </h1>
-            
-            <p class="hero-subtitle animate-fade-in-delay">
-                <span class="lang-en">A high-fidelity Virtual Reality design suite leveraging 3D Gaussian Splatting to bridge physical prop libraries and virtual production stages.</span>
-                <span class="lang-de">Eine hochpräzise Virtual-Reality-Designsuite auf Basis von 3D Gaussian Splatting, die physische Requisitenlager und virtuelle Produktionsbühnen verbindet.</span>
-            </p>
-            
-            <div class="hero-ctas animate-fade-in-delay">
-                <a href="#team" class="btn btn-primary" id="btn-contact">
-                    <span class="lang-en">Get in Touch <span class="arrow">&rarr;</span></span>
-                    <span class="lang-de">Kontakt aufnehmen <span class="arrow">&rarr;</span></span>
-                </a>
-            </div>
-        </div>
-    </section>
+  <ul class="authors" aria-label="Authors">
+    <li>Pauline Leininger<sup>1,2</sup></li>
+    <li>Christoph J. Weber<sup>1,3</sup></li>
+  </ul>
+  <ul class="affiliations" aria-label="Affiliations">
+    <li><sup>1</sup>University of Television and Film Munich</li>
+    <li><sup>2</sup>Technical University of Munich</li>
+    <li><sup>3</sup>LMU Munich</li>
+  </ul>
 
-    <!-- Vision Section -->
-    <section class="vision-section" id="vision">
-        <div class="section-container">
-            <span class="section-tag center">
-                <span class="lang-en">THE VISION</span>
-                <span class="lang-de">DIE VISION</span>
-            </span>
-            <h2 class="section-title center">
-                <span class="lang-en">The Future Production Workflow</span>
-                <span class="lang-de">Der zukünftige Produktions-Workflow</span>
-            </h2>
-            
-            <div class="vision-grid">
-                <!-- Step 1 -->
-                <div class="vision-card">
-                    <div class="vision-card-image">
-                        <img src="assets/vision_capture.png" alt="Splat Capture">
-                    </div>
-                    <span class="vision-card-num">01</span>
-                    <h3 class="vision-card-title">
-                        <span class="lang-en">Capture</span>
-                        <span class="lang-de">Erfassung</span>
-                    </h3>
-                    <p class="vision-card-desc">
-                        <span class="lang-en">A location scout scans any physical space on set using a standard smartphone or a specialized splat camera like the Portal Cam.</span>
-                        <span class="lang-de">Ein Location Scout scannt einen physischen Raum vor Ort mit einem gewöhnlichen Smartphone oder einer speziellen Splat-Kamera wie der Portal Cam.</span>
-                    </p>
-                </div>
-                <!-- Step 2 -->
-                <div class="vision-card">
-                    <div class="vision-card-image">
-                        <img src="assets/vision_deliver.png" alt="Splat Delivery">
-                    </div>
-                    <span class="vision-card-num">02</span>
-                    <h3 class="vision-card-title">
-                        <span class="lang-en">Deliver</span>
-                        <span class="lang-de">Zustellung</span>
-                    </h3>
-                    <p class="vision-card-desc">
-                        <span class="lang-en">The captured photorealistic 3D Gaussian Splat scene is transmitted directly to the set designer's digital inbox in seconds.</span>
-                        <span class="lang-de">Die fotorealistische 3D-Gaussian-Splat-Szene wird in Sekundenschnelle direkt in das digitale Postfach des Szenenbild-Teams übertragen.</span>
-                    </p>
-                </div>
-                <!-- Step 3 -->
-                <div class="vision-card">
-                    <div class="vision-card-image">
-                        <img src="assets/vision_design.png" alt="VR Design Workspace">
-                    </div>
-                    <span class="vision-card-num">03</span>
-                    <h3 class="vision-card-title">
-                        <span class="lang-en">Design</span>
-                        <span class="lang-de">Gestaltung</span>
-                    </h3>
-                    <p class="vision-card-desc">
-                        <span class="lang-en">The designer enters VR to explore the captured space and furnish it using digital props from virtual warehouses or generative assets.</span>
-                        <span class="lang-de">Im nächsten Schritt wird der Raum in VR begangen und mit digitalen Möbeln aus virtuellen Fundus-Katalogen oder generierten Objekten ausgestattet.</span>
-                    </p>
-                </div>
-                <!-- Step 4 -->
-                <div class="vision-card">
-                    <div class="vision-card-image">
-                        <img src="assets/vision_share.png" alt="3D Set Sharing">
-                    </div>
-                    <span class="vision-card-num">04</span>
-                    <h3 class="vision-card-title">
-                        <span class="lang-en">Share</span>
-                        <span class="lang-de">Freigabe</span>
-                    </h3>
-                    <p class="vision-card-desc">
-                        <span class="lang-en">The finalized virtual set design is instantly shared as a 3D walkthrough with directors, camera departments, and production crews.</span>
-                        <span class="lang-de">Das fertige Set-Design wird sofort als dreidimensionaler Walkthrough mit Regie, Kamera und Produktion zur Begehung geteilt.</span>
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+  <nav class="links" aria-label="Resources">
+    <!-- Paper: greyed out for now. To activate, replace this <span> with:
+         <a class="btn" href="LINK-TO-PAPER"> ...same icon... Paper</a> -->
+    <span class="btn is-off" aria-disabled="true" title="Full paper in preparation">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+      Paper <small>in preparation</small>
+    </span>
+    <a class="btn" href="assets/docs/virtual-splat-designer-poster.pdf">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/></svg>
+      Poster
+    </a>
+    <a class="btn" href="#cite">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h4v4c0 3-1.3 5-4 6M14 7h4v4c0 3-1.3 5-4 6"/></svg>
+      Cite
+    </a>
+  </nav>
+</header>
 
-    <!-- About Section -->
-    <section class="about-section" id="about">
-        <div class="about-container">
-            
-            <!-- Sticky Visuals Panel (Left) -->
-            <div class="about-visuals-wrapper">
-                <div class="about-sticky-content">
-                    <span class="section-tag">
-                        <span class="lang-en">THE INITIATIVE</span>
-                        <span class="lang-de">DIE INITIATIVE</span>
-                    </span>
-                    <h2 class="section-title">
-                        <span class="lang-en">Bridging Physical Craft and Virtual Realities</span>
-                        <span class="lang-de">Verbindung von Handwerk und virtueller Realität</span>
-                    </h2>
-                    <div class="about-image-container">
-                        <img src="assets/initiative_concept.png" alt="Juxtaposition of physical props and holographic layouts">
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Scrolling Copy Panel (Right) -->
-            <div class="about-content-wrapper">
-                <div class="about-step-anchor">
-                    <div class="about-step-card">
-                        <p class="lead-text lang-en">Originating as a specialized research project at the <strong>Hochschule für Fernsehen und Film München (HFF)</strong>, the VR Setdesigner initiative introduces a new paradigm for movie scenography.</p>
-                        <p class="lead-text lang-de">Als Forschungsprojekt an der <strong>Hochschule für Fernsehen und Film München (HFF)</strong> begründet die Initiative VR Setdesigner ein neues Paradigma für das Szenenbild beim Film.</p>
-                        
-                        <p class="lang-en">Traditional set design relies on physical props, extensive location scouting, and flat 2D blueprinting. We bridge this gap by bringing photorealistic physical elements directly into an immersive virtual soundstage. By capturing actual furniture, textures, and structures using 3D Gaussian Splatting, set designers can arrange, scale, and evaluate sets within VR at a 1:1 scale before any physical construction begins.</p>
-                        <p class="lang-de">Klassisches Szenenbild beruht auf physischen Requisiten, aufwändigem Location Scouting und zweidimensionalen Plänen. Wir schließen diese Lücke, indem wir fotorealistische physische Elemente direkt auf eine immersive virtuelle Bühne bringen. Durch die Erfassung realer Möbel, Texturen und Kulissen mittels 3D Gaussian Splatting lassen sich Sets in VR im Maßstab 1:1 anordnen, skalieren und bewerten, noch bevor der physische Aufbau beginnt.</p>
-                    </div>
-                </div>
-                
-                <div class="about-step-anchor">
-                    <div class="about-step-card">
-                        <div class="metric-grid">
-                            <div class="metric-card">
-                                <span class="metric-num">1:1</span>
-                                <span class="metric-label lang-en">Spatial Scale Precision</span>
-                                <span class="metric-label lang-de">Räumliche Präzision</span>
-                            </div>
-                            <div class="metric-card">
-                                <span class="metric-num">3D GS</span>
-                                <span class="metric-label lang-en">Photorealistic Rendering</span>
-                                <span class="metric-label lang-de">Fotorealismus</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-        </div>
-    </section>
+<!-- ============ Demo video ============ -->
+<figure class="demo wrap">
+  <div class="demo-frame">
+    <video class="demo-video" autoplay muted loop playsinline controls preload="metadata"
+           width="1920" height="1080" poster="assets/img/video-poster.jpg"
+           aria-label="Demo video of Virtual Splat Designer, one minute, no sound">
+      <source src="assets/video/virtual-splat-designer-demo.mp4" type="video/mp4">
+      <a href="assets/video/virtual-splat-designer-demo.mp4">Download the demo video (MP4)</a>
+    </video>
+  </div>
+  <figcaption><b>Demo video (1 min, no sound).</b> One session from the bare capture to the dressed and relit set, shown in the desktop view and in a simulated headset view.</figcaption>
+</figure>
 
-    <!-- Scroll-Linked Interactive Showcase Section -->
-    <section class="showcase-section" id="showcase">
-        <div class="showcase-container">
-            
-            <!-- Sticky Visuals Panel (Left) -->
-            <div class="showcase-visuals-wrapper">
-                <div class="showcase-visuals-inner">
-                    <div class="visual-frame">
-                        <img src="assets/hero_bg.png" id="img-splat" class="showcase-img active" alt="Location capture representation">
-                        <img src="assets/capture_splat.png" id="img-workspace" class="showcase-img" alt="Virtual Soundstage with Gaussian Splat props">
-                        <img src="assets/immersive_vr.png" id="img-vr" class="showcase-img" alt="VR set design inspection representation">
-                        <div class="visual-gradient-glow"></div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Scrolling Copy Panel (Right) -->
-            <div class="showcase-content-wrapper">
-                <div class="showcase-step-anchor" data-target="img-splat">
-                    <div class="step-card">
-                        <div class="mobile-showcase-image">
-                            <img src="assets/hero_bg.png" alt="Location capture representation">
-                        </div>
-                        <span class="step-number">01</span>
-                        <span class="step-tag lang-en">ACQUISITION</span>
-                        <span class="step-tag lang-de">ERFASSUNG</span>
-                        
-                        <h3 class="step-title">
-                            <span class="lang-en">Location Capture</span>
-                            <span class="lang-de">Location Capture</span>
-                        </h3>
-                        
-                        <p class="step-desc lang-en">Using 3D Gaussian Splatting, location scouts capture filming locations as photorealistic digital twins. Every spatial detail—from architectural structures to natural light conditions—is recorded and reconstructed in seconds, providing set designers with a faithful 1:1 virtual replica of the real environment to work within.</p>
-                        <p class="step-desc lang-de">Mittels 3D Gaussian Splatting erfassen Location Scouts Locations als fotorealistische digitale Zwillinge. Jedes räumliche Detail – von architektonischen Strukturen bis hin zu natürlichen Lichtverhältnissen – wird in Sekunden aufgenommen und rekonstruiert, sodass ein maßstabsgetreues virtuelles Abbild der realen Umgebung für das Szenenbild-Team entsteht.</p>
-                    </div>
-                </div>
-                
-                <div class="showcase-step-anchor" data-target="img-vr">
-                    <div class="step-card">
-                        <div class="mobile-showcase-image">
-                            <img src="assets/immersive_vr.png" alt="VR set design inspection representation">
-                        </div>
-                        <span class="step-number">02</span>
-                        <span class="step-tag lang-en">IMMERSION</span>
-                        <span class="step-tag lang-de">IMMERSION</span>
-                        
-                        <h3 class="step-title">
-                            <span class="lang-en">Real-Time VR Walkthrough</span>
-                            <span class="lang-de">Echtzeit-Begehung in VR</span>
-                        </h3>
-                        
-                        <p class="step-desc lang-en">Step inside your designs at true scale. Compatible with high-end VR headsets (Quest 3, HTC Vive, Varjo Aero), our custom graphics engine provides smooth, stable framerates for layered Gaussian Splatting clouds. Walk through sets, verify camera sightlines, and establish blocking positions before physical execution.</p>
-                        <p class="step-desc lang-de">Begehe deine Entwürfe im realen Maßstab. Kompatibel mit High-End-VR-Brillen (Quest 3, HTC Vive, Varjo Aero) liefert unsere Render-Engine flüssige Bildraten für vielschichtige Gaussian-Splatting-Punktwolken. Überprüfe Sichtachsen der Kamera und plane Positionen vor dem physischen Aufbau.</p>
-                    </div>
-                </div>
-                
-                <div class="showcase-step-anchor" data-target="img-workspace">
-                    <div class="step-card">
-                        <div class="mobile-showcase-image">
-                            <img src="assets/capture_splat.png" alt="Virtual Soundstage with Gaussian Splat props">
-                        </div>
-                        <span class="step-number">03</span>
-                        <span class="step-tag lang-en">COMPOSITION</span>
-                        <span class="step-tag lang-de">KOMPOSITION</span>
-                        
-                        <h3 class="step-title">
-                            <span class="lang-en">The Virtual Soundstage</span>
-                            <span class="lang-de">Die virtuelle Bühne</span>
-                        </h3>
-                        
-                        <p class="step-desc lang-en">Within the captured location, set designers furnish and arrange their sets. Props are sourced from professional prop house catalogs—complete with dimensions, pricing, and reference imagery—and converted into correctly lit 3D objects on the fly via our server. Alternatively, entirely new props can be generated from the designer's vision using AI, serving as templates to be physically reconstructed by the set construction department later.</p>
-                        <p class="step-desc lang-de">In der erfassten Location werden Sets eingerichtet. Requisiten stammen aus professionellen Fundus-Katalogen – inklusive Maße, Preise und Referenzbilder – und werden über unseren Server in Echtzeit in korrekt beleuchtete 3D-Objekte konvertiert. Alternativ können völlig neue Requisiten nach eigenen Vorstellungen per KI generiert werden, um diese später für den physischen Setbau nachzubauen.</p>
-                    </div>
-            </div>
-            
-            <!-- Mobile Pagination Dots -->
-            <div class="showcase-dots">
-                <span class="showcase-dot active" data-slide="0"></span>
-                <span class="showcase-dot" data-slide="1"></span>
-                <span class="showcase-dot" data-slide="2"></span>
-            </div>
-            
-        </div>
-    </section>
+<!-- ============ Section navigation ============ -->
+<nav class="sitenav" aria-label="Sections">
+  <div class="sitenav-inner wrap">
+    <a href="#abstract">Abstract</a>
+    <div class="stepper">
+      <a href="#plan"><span class="num">01</span>Plan</a><span class="dash" aria-hidden="true"></span>
+      <a href="#camera"><span class="num">02</span>Camera</a><span class="dash" aria-hidden="true"></span>
+      <a href="#dressing"><span class="num">03</span>Dressing</a><span class="dash" aria-hidden="true"></span>
+      <a href="#walls"><span class="num">04</span>Walls</a><span class="dash" aria-hidden="true"></span>
+      <a href="#lights"><span class="num">05</span>Lights</a><span class="dash" aria-hidden="true"></span>
+      <a href="#finish"><span class="num">06</span>Finish</a>
+    </div>
+    <a href="#rendering">Rendering</a>
+    <a href="#setup">Setup</a>
+    <a href="#cite">Cite</a>
+  </div>
+</nav>
 
-    <!-- Industry Collaboration Section -->
-    <section class="collaboration-section" id="collaboration">
-        <div class="section-container">
-            <span class="section-tag center">
-                <span class="lang-en">VALIDATION</span>
-                <span class="lang-de">VALIDIERUNG</span>
-            </span>
-            <h2 class="section-title center">
-                <span class="lang-en">Developed for the Industry, Built with Experts</span>
-                <span class="lang-de">Für die Praxis entwickelt, mit Experten erprobt</span>
-            </h2>
-            
-            <div class="collab-grid grid-2">
-                <div class="collab-text">
-                    <p class="lead-text lang-en">Technology is only as good as its practical utility on a loud, fast-moving film set.</p>
-                    <p class="lead-text lang-de">Technologie ist nur so gut wie ihr tatsächlicher Nutzen am turbulenten Filmset.</p>
-                    
-                    <p class="lang-en">To ensure VR Setdesigner solves actual production bottlenecks, our development is guided by industry expertise. We collaborate closely with specialists from leading German television and motion picture studio complexes, as well as historic European theatrical prop repositories.</p>
-                    <p class="lang-de">Um sicherzustellen, dass VR Setdesigner echte Probleme löst, wird unsere Entwicklung von Branchenexperten begleitet. Wir arbeiten eng mit Spezialisten führender deutscher Film- und Fernsehstudios sowie historischer europäischer Theater- und Requisitenlager zusammen.</p>
-                    
-                    <p class="lang-en">Through this continuous feedback loop, we validate spatial accuracy, lighting response, material physics, and user ergonomics—ensuring our digital tools translate perfectly to physical camera lenses and carpentry workshops.</p>
-                    <p class="lang-de">In diesem kontinuierlichen Austausch validieren wir Maßhaltigkeit, Lichtverhalten, Materialphysik und Ergonomie – damit digitale Entwürfe eins zu eins mit Kameraoptiken und Werkstätten harmonieren.</p>
-                </div>
-                
-                <div class="collab-features">
-                    <div class="feature-row">
-                        <div class="feature-icon">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                        </div>
-                        <div class="feature-text">
-                            <h4 class="lang-en">Validated Scale Accuracy</h4>
-                            <h4 class="lang-de">Validierte Maßhaltigkeit</h4>
-                            
-                            <p class="lang-en">Spatial measurements are matched 1:1 with real-world dimensions for predictable camera framing.</p>
-                            <p class="lang-de">Räumliche Maße stimmen eins zu eins mit der Realität überein – für eine verlässliche Bildgestaltung.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="feature-row">
-                        <div class="feature-icon">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-                        </div>
-                        <div class="feature-text">
-                            <h4 class="lang-en">Realistic Lighting Response</h4>
-                            <h4 class="lang-de">Natürliches Lichtverhalten</h4>
-                            
-                            <p class="lang-en">Gaussian Splat materials interact naturally with virtual lights to test lighting concepts in pre-production.</p>
-                            <p class="lang-de">Gaussian-Splat-Objekte interagieren physikalisch mit virtuellem Licht, um Ausleuchtungskonzepte vorab zu prüfen.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="feature-row">
-                        <div class="feature-icon">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-                        </div>
-                        <div class="feature-text">
-                            <h4 class="lang-en">Set Decorator Focused UI</h4>
-                            <h4 class="lang-de">Fokus auf Szenenbild-Workflows</h4>
-                            
-                            <p class="lang-en">Developed with professional designers, avoiding complex technical barriers in favor of intuitive layout controls.</p>
-                            <p class="lang-de">Mit Profis aus dem Szenenbild entwickelt – ohne technische Barrieren, dafür mit intuitivem Layout-Design.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<main>
 
-    <!-- Team & Contact Section -->
-    <section class="team-section" id="team">
-        <div class="section-container">
-            <span class="section-tag center">
-                <span class="lang-en">THE DIRECTORS</span>
-                <span class="lang-de">PROJEKTLEITUNG</span>
-            </span>
-            <h2 class="section-title center">
-                <span class="lang-en">Project Leadership</span>
-                <span class="lang-de">Projektleitung</span>
-            </h2>
-            
-            <div class="team-grid">
-                <!-- Pauline Card -->
-                <div class="team-card">
-                    <div class="team-card-inner">
-                        <div class="team-meta">
-                            <h3 class="team-name">Pauline Leininger</h3>
-                            <span class="team-role lang-en">Research Lead &mdash; Immersive VR &amp; Frontend Systems</span>
-                            <span class="team-role lang-de">Forschungsleitung &mdash; Immersive VR- &amp; Frontend-Systeme</span>
-                            <span class="team-org">HFF München</span>
-                        </div>
-                        <a href="mailto:p.leininger@hff-muc.de" class="team-contact-btn" id="contact-pauline">
-                            <span>p.leininger@hff-muc.de</span>
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-                        </a>
-                    </div>
-                </div>
-                
-                <!-- Christoph Card -->
-                <div class="team-card">
-                    <div class="team-card-inner">
-                        <div class="team-meta">
-                            <h3 class="team-name">Christoph Weber</h3>
-                            <span class="team-role lang-en">Research Lead &mdash; Server Engine &amp; Database Infrastructure</span>
-                            <span class="team-role lang-de">Forschungsleitung &mdash; Server-Engine &amp; Datenbank-Infrastruktur</span>
-                            <span class="team-org">HFF München</span>
-                        </div>
-                        <a href="mailto:c.weber@hff-muc.de" class="team-contact-btn" id="contact-christoph">
-                            <span>c.weber@hff-muc.de</span>
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
+<!-- ============ Abstract ============ -->
+<section class="section wrap" id="abstract">
+  <div class="section-head"><h2>Abstract</h2></div>
+  <div class="abstract">
+    <p>Set design for film binds to a real room. Fictional productions shoot predominantly on location, so the dressed real room, not a CG set, is the unit of design. Yet almost every decision about it is made away from it, from photographs, floor plans and memory, and today’s support is a makeshift of retouched location photos and physical models. We demonstrate <em>Virtual Splat Designer</em>, in which a production designer stands inside a photorealistic 3D Gaussian Splatting (3DGS) <a class="cite-ref" href="#ref-1">[1]</a> capture of a real filming location and dresses, restyles, relights and annotates it as a film set, using tracked hands and voice alone. In our earlier study with fifteen filmmakers, 3DGS captures were rated the strongest basis for previsualization, and relighting, scene editing and immersive access were the most requested additions <a class="cite-ref" href="#ref-3">[3]</a>. Dreamcrafter <a class="cite-ref" href="#ref-4">[4]</a>, the closest immersive radiance-field editor, names the same gaps as open problems: editing content baked into a capture, global relighting, and size-faithful previews. We address relighting and size-faithful placement directly, and baked-in content at the level of surface appearance: walls can be recoloured and papered in place. The system was designed together with professional set designers, from formative interviews through hands-on sessions and an expert workshop.</p>
+  </div>
 
-        <!-- User Studies Section -->
-        <section class="studies-section" id="studies">
-            <div class="section-container">
-                <div class="studies-card">
-                    <span class="section-tag center">
-                        <span class="lang-en">NEXT STEPS / PARTICIPATE</span>
-                        <span class="lang-de">AUSBLICK / MITWIRKEN</span>
-                    </span>
-                    <h2 class="section-title center">
-                        <span class="lang-en">Future User Studies</span>
-                        <span class="lang-de">Kommende Anwendungsstudien</span>
-                    </h2>
-                    <div class="studies-content">
-                        <p class="lang-en">Once the core development of the VR Setdesigner suite is finalized, we will transition into validation and testing phases. We are planning comprehensive user studies to evaluate spatial workflow efficiencies and ergonomics under real-world film production environments.</p>
-                        <p class="lang-de">Sobald die Kernentwicklung von VR Setdesigner abgeschlossen ist, starten wir in die Validierungs- und Testphasen. Wir planen umfassende Nutzerstudien, um die Effizienz und Ergonomie der räumlichen Workflows unter realen Bedingungen einer Filmproduktion zu evaluieren.</p>
-                        
-                        <p class="lead-text center lang-en">We invite production designers, scenographers, set decorators, location scouts, and students in these fields to participate in our trials.</p>
-                        <p class="lead-text center lang-de">Wir laden alle aus den Bereichen Szenenbild, Set-Design, Set-Decoration und Location Scouting sowie Studierende dieser Fachrichtungen herzlich ein, sich an unseren Tests zu beteiligen.</p>
-                        
-                        <div class="studies-ctas">
-                            <form class="studies-form" id="studies-form">
-                                <input type="email" id="studies-email" class="studies-input" placeholder="Enter your email..." required>
-                                <button type="submit" class="btn btn-primary btn-studies-submit" id="btn-studies-submit">
-                                    <span class="lang-en">Register Interest</span>
-                                    <span class="lang-de">Interesse bekunden</span>
-                                </button>
-                            </form>
-                            <div id="studies-success" class="studies-success-msg">
-                                <span class="lang-en">Thank you. We will contact you with updates.</span>
-                                <span class="lang-de">Vielen Dank. Wir werden dich mit Neuigkeiten kontaktieren.</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+  <figure class="teaser">
+    <div class="teaser-frame">
+      <img src="assets/img/teaser-captured-to-dressed.jpg" width="2560" height="951" loading="lazy" decoding="async"
+           alt="One attic room in a single view, blending from the bare capture on the left to the dressed film set on the right.">
+      <span class="tag left" aria-hidden="true">Captured location</span>
+      <span class="tag right" aria-hidden="true">Dressed film set</span>
+    </div>
+    <figcaption><b>Figure 1.</b> One room shown twice in a single view. On the left the empty captured location with planning zones, on the right the same room dressed as a film set with desk, bookshelf, rug and patterned wallpaper.</figcaption>
+  </figure>
+</section>
 
-        <!-- Footer -->
-        <footer class="main-footer">
-        <div class="footer-container">
-            <div class="footer-left">
-                <span class="footer-logo">VR SETDESIGNER</span>
-                <p class="footer-copy lang-en">© 2026 Hochschule für Fernsehen und Film München. All rights reserved. Co-developed as a research initiative exploring immersive production tools.</p>
-                <p class="footer-copy lang-de">© 2026 Hochschule für Fernsehen und Film München. Alle Rechte vorbehalten. Entwickelt im Rahmen einer Forschungsinitiative für immersive Produktionswerkzeuge.</p>
-            </div>
-            <div class="footer-right">
-                <a href="#header" class="footer-link">
-                    <span class="lang-en">Back to Top</span>
-                    <span class="lang-de">Nach oben</span>
-                </a>
-                <span class="footer-divider">|</span>
-                <a href="https://www.hff-muenchen.de/de_DE/imprint" class="footer-link" id="link-imprint" target="_blank" rel="noopener noreferrer">
-                    <span class="lang-en">Imprint</span>
-                    <span class="lang-de">Impressum</span>
-                </a>
-                <span class="footer-divider">|</span>
-                <a href="#" class="footer-link" id="link-privacy">
-                    <span class="lang-en">Privacy Policy</span>
-                    <span class="lang-de">Datenschutz</span>
-                </a>
-            </div>
-        </div>
-    </footer>
+<!-- ============ Workflow ============ -->
+<section class="section wrap" id="workflow">
+  <div class="section-head">
+    <h2>One session, six guided steps</h2>
+    <p>Co-designed with professional set designers</p>
+  </div>
 
+  <div class="steps">
 
+    <article class="step" id="plan">
+      <figure>
+        <img src="assets/img/step-01-plan.jpg" width="976" height="545" loading="lazy" decoding="async" alt="Screenshot of the Plan step.">
+        <figcaption><b>Figure 2.</b> A blue planning zone on the floor of the captured room, labelled with spoken tags.</figcaption>
+      </figure>
+      <div class="step-text">
+        <p class="step-no">01</p>
+        <h3>Plan</h3>
+        <p class="lead">Pinch a surface, say what goes there.</p>
+        <p class="detail">A pinch on any scanned surface drops a planning zone on floor, wall or ceiling. The visitor says what belongs there (“a Persian rug”), and the OpenAI Realtime API transcribes it and returns tags plus a footprint and size estimate in centimetres, which reshapes the zone before any 3D content exists. The same pinch pins dictated production notes in six categories.</p>
+      </div>
+    </article>
 
-    <!-- Datenschutz Modal -->
-    <div class="modal-overlay" id="modal-privacy">
-        <div class="modal-box">
-            <button class="modal-close" id="close-privacy" aria-label="Close modal">&times;</button>
-            <h3 class="lang-en">Privacy Policy</h3>
-            <h3 class="lang-de">Datenschutzerklärung</h3>
-            
-            <div class="modal-body-content">
-                <!-- English Privacy Policy -->
-                <div class="lang-en">
-                    <p><strong>1. Data Protection at a Glance</strong></p>
-                    <p>This privacy policy explains the nature, scope, and purpose of processing personal data on our website. Since this website primarily serves to present our research project, personal data is collected only to the minimum technical extent necessary (e.g., web server log files to ensure secure operation).</p>
-                    
-                    <p><strong>2. Responsible Party</strong></p>
-                    <p>Responsible for data processing on this website are the project leads of the research initiative at HFF München:<br>
-                    Pauline Leininger (p.leininger@hff-muc.de)<br>
-                    Christoph Weber (c.weber@hff-muc.de)</p>
+    <article class="step" id="camera">
+      <figure>
+        <img class="crop-top" src="assets/img/step-02-camera.jpg" width="1600" height="1032" loading="lazy" decoding="async" alt="Screenshot of the Camera step.">
+        <figcaption><b>Figure 3.</b> The camera step panel with a live shot preview, camera position and lens controls, above the dressed room.</figcaption>
+      </figure>
+      <div class="step-text">
+        <p class="step-no">02</p>
+        <h3>Camera</h3>
+        <p class="lead">Virtual cameras are positioned and framed before anything is built.</p>
+      </div>
+    </article>
 
-                    <p><strong>3. Your Rights</strong></p>
-                    <p>You have the right at any time to receive free information about the origin, recipient, and purpose of your stored personal data. You also have a right to request the correction, blocking, or deletion of this data. Please contact us via email for this purpose.</p>
-                </div>
-                
-                <!-- German Privacy Policy -->
-                <div class="lang-de">
-                    <p><strong>1. Datenschutz auf einen Blick</strong></p>
-                    <p>Diese Datenschutzerklärung klärt Sie über die Art, den Umfang und Zweck der Verarbeitung von personenbezogenen Daten auf unserer Website auf. Da diese Website primär der Projektvorstellung dient, werden personenbezogene Daten nur im technisch notwendigen Mindestmaß erhoben (z.B. Logfiles des Webservers zur Gewährleistung des sicheren Betriebs).</p>
-                    
-                    <p><strong>2. Verantwortliche Stelle</strong></p>
-                    <p>Verantwortlich für die Datenverarbeitung auf dieser Website sind die Projektleiter des Forschungsprojekts an der HFF München:<br>
-                    Pauline Leininger (p.leininger@hff-muc.de)<br>
-                    Christoph Weber (c.weber@hff-muc.de)</p>
+    <article class="step" id="dressing">
+      <figure>
+        <img src="assets/img/step-03-dressing.jpg" width="1128" height="634" loading="lazy" decoding="async" alt="Screenshot of the Dressing step.">
+        <figcaption><b>Figure 4.</b> A wooden chair forming out of a cloud of particles in the captured room.</figcaption>
+      </figure>
+      <div class="step-text">
+        <p class="step-no">03</p>
+        <h3>Dressing</h3>
+        <p class="lead">Generated props at real scale in about 20&nbsp;s, or real prop-house stock.</p>
+        <p class="detail">Four catalogue images are generated with FLUX.1-dev in the background for every zone, tagged by Gemma&nbsp;4 and indexed with BGE-M3 for search. The visitor picks one, or a photo of real stock from a local prop house’s database. A rough TripoSplat placeholder from our own server appears in the zone within about 20 seconds as a cloud of particles. It can stay as the final asset, or a textured mesh from TRELLIS.2-4B locally or from Meshy&nbsp;v4 or Tripo&nbsp;P1 online replaces it on arrival, scaled to real-world dimensions and snapped to floor or wall. Objects are then moved, rotated and scaled by hand.</p>
+      </div>
+    </article>
 
-                    <p><strong>3. Ihre Rechte</strong></p>
-                    <p>Sie haben jederzeit das Recht auf unentgeltliche Auskunft über Herkunft, Empfänger und Zweck Ihrer gespeicherten personenbezogenen Daten. Sie haben außerdem ein Recht, die Berichtigung, Sperrung oder Löschung dieser Daten zu verlangen. Kontaktieren Sie uns hierzu gerne per E-Mail.</p>
-                </div>
-            </div>
-        </div>
+    <article class="step" id="walls">
+      <figure>
+        <img src="assets/img/step-04-walls.jpg" width="1229" height="691" loading="lazy" decoding="async" alt="Screenshot of the Walls step.">
+        <figcaption><b>Figure 5.</b> The same wall in three variants: green paint, yellow paint and a patterned wallpaper.</figcaption>
+      </figure>
+      <div class="step-text">
+        <p class="step-no">04</p>
+        <h3>Walls</h3>
+        <p class="lead">Recolour or wallpaper by preset, voice or photo.</p>
+        <p class="detail">Wall polygons of the scan become selectable and are recoloured or papered from a material library, with undo. New materials come from presets, spoken description, or a photo of real wallpaper taken through a passthrough portal, upscaled with Real-ESRGAN and made tileable with Qwen-Image-Edit-2511 and SDXL-Turbo.</p>
+      </div>
+    </article>
+
+    <article class="step" id="lights">
+      <figure>
+        <img src="assets/img/step-05-lights.jpg" width="1500" height="843" loading="lazy" decoding="async" alt="Screenshot of the Lights step.">
+        <figcaption><b>Figure 6.</b> The dressed room split into three lighting moods, from warm golden hour to cool evening light.</figcaption>
+      </figure>
+      <div class="step-text">
+        <p class="step-no">05</p>
+        <h3>Lights</h3>
+        <p class="lead">Relight the room from golden hour to blue hour.</p>
+        <p class="detail">Lamps and free light handles are placed by hand, starting from lighting moods, with a colour wheel and undo. A generated lamp arrives with its light attached.</p>
+      </div>
+    </article>
+
+    <article class="step" id="finish">
+      <figure>
+        <img class="crop-left" src="assets/img/step-06-finish.jpg" width="1071" height="599" loading="lazy" decoding="async" alt="Screenshot of the Finish step.">
+        <figcaption><b>Figure 7.</b> The scene summary panel with item counts and total cost.</figcaption>
+      </figure>
+      <div class="step-text">
+        <p class="step-no">06</p>
+        <h3>Finish</h3>
+        <p class="lead">Objects, areas and prices add up to a budget.</p>
+        <p class="detail">A scene overview aggregates object counts, areas and prices into a budget bar, and the scene is saved to the film project.</p>
+      </div>
+    </article>
+
+    <article class="step step-wide" id="miniature">
+      <figure>
+        <img src="assets/img/miniature.jpg" width="1402" height="786" loading="lazy" decoding="async" alt="Screenshot of miniature mode.">
+        <figcaption><b>Figure 8.</b> The whole room shrunk to a tabletop miniature, lit in pink and blue.</figcaption>
+      </figure>
+      <div class="step-text">
+        <p class="step-no">Any time</p>
+        <h3>Miniature</h3>
+        <p class="lead">At any step the location shrinks to a tabletop miniature, with objects and lights carried along.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ Rendering ============ -->
+<section class="section wrap" id="rendering">
+  <div class="section-head">
+    <h2>Rendering a dressable capture</h2>
+    <p>Editing and lighting for an open 3DGS renderer</p>
+  </div>
+  <p class="intro">Rendering extends Pranckevičius’ <a href="https://github.com/aras-p/UnityGaussianSplatting" rel="noopener">open-source Unity 3DGS renderer</a> via the VR fork of Kleinbeck et al. <a class="cite-ref" href="#ref-2">[2]</a>, which supports neither editing nor lighting. Our extensions add both.</p>
+
+  <div class="extensions">
+    <p><strong>Tint volumes</strong> recolour splats per frame inside the view-data compute kernel, calibrated to each wall’s measured reference brightness, so the captured shading survives and the asset is never modified.</p>
+    <p><strong>World-metre pattern projection</strong> applies wallpaper as a multiplied overlay on arbitrary wall polygons in the same kernel, so rapport and roll width stay physically true.</p>
+    <p><strong>Analytic relighting</strong> gathers ordinary engine lights into a GPU light list and applies them to the normal-less splat field through wall-polygon proxy planes, so a lamp visibly warms the wall behind it.</p>
+    <p><strong>Splat–mesh coupling</strong> lets generated props cast real-time shadows onto the capture through shadow-catcher polygons, while a box-projected reflection probe and an ambient link make props reflect and dim with the room.</p>
+  </div>
+</section>
+
+<!-- ============ Demonstration setup ============ -->
+<section class="section wrap" id="setup">
+  <div class="section-head">
+    <h2>Demonstration setup</h2>
+    <p>CVMP 2026, London</p>
+  </div>
+  <div class="setup">
+    <p>A Unity&nbsp;6 (URP) build on a laptop with an NVIDIA RTX&nbsp;4080 drives a Meta Quest&nbsp;3 over OpenXR. Generation runs on a self-hosted backend with two NVIDIA H100s (ComfyUI) and on external 3D APIs. Visitors enter one of two locations captured with an XGRIDS PortalCam: an apartment set in regular use at a local film studio, and a remote location scouted for a period production, at 1–2.3&nbsp;M splats.</p>
+    <dl class="spec" aria-label="Under the hood">
+      <div><dt>Voice</dt><dd>OpenAI Realtime API</dd></div>
+      <div><dt>Semantics</dt><dd>Gemma&nbsp;4, BGE-M3</dd></div>
+      <div><dt>Images</dt><dd>FLUX.1-dev, SDXL-Turbo, Qwen-Image-Edit-2511, <span class="nb">Real-ESRGAN</span></dd></div>
+      <div><dt>3D assets</dt><dd>TripoSplat, TRELLIS.2-4B, Meshy, Tripo</dd></div>
+      <div><dt>Headset</dt><dd>Meta Quest&nbsp;3, OpenXR, Unity&nbsp;6 (URP), RTX&nbsp;4080</dd></div>
+      <div><dt>Backend</dt><dd>2× H100 (ComfyUI), XGRIDS PortalCam</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ Cite ============ -->
+<section class="section wrap" id="cite">
+  <div class="cite-grid">
+
+    <div class="cite-block">
+      <div class="section-head"><h2>Cite Demo</h2></div>
+      <div class="bibtex">
+        <button class="copy" type="button" data-copy="#bibtex-demo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+          <span>Copy</span>
+        </button>
+<pre><code id="bibtex-demo">@misc{leininger2026virtualsplatdesigner,
+  author       = {Leininger, Pauline and Weber, Christoph J.},
+  title        = {Virtual Splat Designer: Generative Film Set Design
+                  in {VR} {G}aussian Splatting},
+  howpublished = {Demo at the ACM SIGGRAPH European Conference on
+                  Visual Media Production (CVMP 2026), London, UK},
+  year         = {2026}
+}</code></pre>
+      </div>
     </div>
 
-    <!-- Javascript -->
-    <script src="app.js?v=2.1"></script>
+    <div class="cite-block">
+      <div class="section-head"><h2>Cite Paper</h2></div>
+      <!-- Paper citation: placeholder for now. Once the paper is out, replace this <div> with a
+           <div class="bibtex"> block like the one for the demo (use id="bibtex-paper" on the <code>
+           and data-copy="#bibtex-paper" on the button). -->
+      <div class="bibtex is-empty"><p>Coming soon</p></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ References ============ -->
+<section class="section wrap" id="references">
+  <div class="section-head"><h2>References</h2></div>
+  <ol class="refs">
+    <li id="ref-1">Bernhard Kerbl, Georgios Kopanas, Thomas Leimkuehler, and George Drettakis. 3D Gaussian splatting for real-time radiance field rendering. <cite>ACM Trans. Graph.</cite>, 2023. <a href="https://doi.org/10.1145/3592433" rel="noopener">doi:10.1145/3592433</a></li>
+    <li id="ref-2">Constantin Kleinbeck, Hannah Schieber, Klaus Engel, Ralf Gutjahr, and Daniel Roth. Multi-layer Gaussian splatting for immersive anatomy visualization. <cite>IEEE Transactions on Visualization and Computer Graphics</cite>, 2025. <a href="https://doi.org/10.1109/TVCG.2025.3549882" rel="noopener">doi:10.1109/TVCG.2025.3549882</a></li>
+    <li id="ref-3">Pauline Leininger, Christoph Johannes Weber, and Sylvia Rothe. Understanding creative potential and use cases of AI-generated environments for virtual film productions: Insights from industry professionals. In <cite>Proceedings of the 2025 ACM International Conference on Interactive Media Experiences</cite>, New York, NY, USA, 2025. Association for Computing Machinery. <a href="https://doi.org/10.1145/3706370.3727853" rel="noopener">doi:10.1145/3706370.3727853</a></li>
+    <li id="ref-4">Cyrus Vachha, Yixiao Kang, Zach Dive, Ashwat Chidambaram, Anik Gupta, Eunice Jun, and Björn Hartmann. Dreamcrafter: Immersive editing of 3D radiance fields through flexible, generative inputs and outputs. In <cite>Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems</cite>, New York, NY, USA, 2025. Association for Computing Machinery. <a href="https://doi.org/10.1145/3706598.3714312" rel="noopener">doi:10.1145/3706598.3714312</a></li>
+  </ol>
+  <p class="tools">Software and services: <a href="https://github.com/aras-p/UnityGaussianSplatting" rel="noopener">UnityGaussianSplatting</a>, <a href="https://meshy.ai" rel="noopener">Meshy</a>, <a href="https://tripo3d.ai" rel="noopener">Tripo</a>, <a href="https://docs.comfy.org/tutorials/3d/triposplat" rel="noopener">TripoSplat (VAST-AI)</a>, <a href="https://openai.com/index/introducing-the-realtime-api" rel="noopener">OpenAI Realtime API</a>, <a href="https://xgrids.com" rel="noopener">XGRIDS PortalCam and LCC Studio 1.13.1</a>. Accessed Sept. 2026.</p>
+</section>
+
+</main>
+
+<!-- ============ Footer ============ -->
+<footer class="footer">
+  <div class="footer-inner wrap">
+    <div class="logos">
+      <a href="https://www.hff-muenchen.de" rel="noopener"><img class="logo-hff" src="assets/img/logo-hff.png" width="1615" height="413" loading="lazy" alt="Hochschule für Fernsehen und Film München"></a>
+      <a href="https://www.tum.de" rel="noopener"><img class="logo-tum" src="assets/img/logo-tum.svg" width="408" height="212" loading="lazy" alt="Technical University of Munich"></a>
+      <a href="https://www.lmu.de" rel="noopener"><img class="logo-lmu" src="assets/img/logo-lmu.png" width="1262" height="599" loading="lazy" alt="Ludwig-Maximilians-Universität München"></a>
+    </div>
+    <p>Virtual Splat Designer<br>Demo at CVMP 2026, London<br>© 2026 Pauline Leininger and Christoph J. Weber</p>
+  </div>
+</footer>
+
+<script src="assets/main.js" defer></script>
 </body>
 </html>
